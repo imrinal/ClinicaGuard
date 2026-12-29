@@ -4,7 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from groq import Groq
 
-ENV_PATH = Path(r"C:\Users\asus\Desktop\ClinicaGuard\backend\.env")
+ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(ENV_PATH)
 
 DEFAULT_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")

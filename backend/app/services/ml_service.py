@@ -3,7 +3,8 @@ import joblib
 import numpy as np
 import pandas as pd
 
-MODELS_DIR = Path(r"C:\Users\asus\Desktop\ClinicaGuard\ml-pipeline\models")
+ROOT = Path(__file__).resolve().parents[3]
+MODELS_DIR = ROOT / "ml-pipeline" / "models"
 
 
 class SepsisMLService:

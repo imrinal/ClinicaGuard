@@ -16,3 +16,5 @@ pypdf
 supabase
 httpx
 matplotlib
+
+groq
