@@ -1,4 +1,5 @@
-﻿fastapi
+﻿--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi
 uvicorn[standard]
 python-dotenv
 pydantic
@@ -8,13 +9,8 @@ scikit-learn
 xgboost
 lightgbm
 joblib
-langchain
-langchain-core
-langchain-groq
-sentence-transformers
-pypdf
+groq
 supabase
 httpx
-matplotlib
-
-groq
+torch
+sentence-transformers
