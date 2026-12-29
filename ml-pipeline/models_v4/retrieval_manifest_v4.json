@@ -1,0 +1,63 @@
+{
+  "live_rpc_mode": "hybrid_rrf",
+  "live_exclude_references_default": true,
+  "ablation_best_filtered_mode": "dense",
+  "paper_corpus_target": {
+    "active_clinical_chunks": 138,
+    "excluded_reference_chunks": 83,
+    "total_parsed_chunks": 221
+  },
+  "csv_audit": {
+    "source_csv_found": true,
+    "csv_path": "C:\\Users\\asus\\Desktop\\ClinicaGuard\\ssc_2021_guidelines_rag_clean.csv",
+    "columns": [
+      "chunk_id",
+      "source",
+      "page_start",
+      "page_end",
+      "page_range",
+      "section",
+      "content_type",
+      "rec_ids",
+      "chars",
+      "word_count",
+      "content"
+    ],
+    "total_rows": 221,
+    "excluded_reference_rows": 83,
+    "active_clinical_rows": 138,
+    "matches_expected_138_of_221": true
+  },
+  "vector_store_audit": {
+    "import_ok": true,
+    "rpc_name": "hybrid_search_sepsis_guidelines",
+    "default_exclude_references": true,
+    "default_rrf_k_60": true
+  },
+  "filtered_ablation": [
+    {
+      "mode": "dense",
+      "exclude_ref": true,
+      "Hit@5": 0.967,
+      "MRR@5": 0.876,
+      "nDCG@5": 0.881,
+      "ref_leaks": 0
+    },
+    {
+      "mode": "fts",
+      "exclude_ref": true,
+      "Hit@5": 0.867,
+      "MRR@5": 0.757,
+      "nDCG@5": 0.767,
+      "ref_leaks": 0
+    },
+    {
+      "mode": "hybrid_rrf",
+      "exclude_ref": true,
+      "Hit@5": 0.933,
+      "MRR@5": 0.861,
+      "nDCG@5": 0.862,
+      "ref_leaks": 0
+    }
+  ]
+}

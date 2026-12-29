@@ -1,0 +1,119 @@
+﻿from datetime import datetime, timezone
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from app.agents.reasoner import ReasonerAgent
+from app.agents.retriever import RetrieverAgent
+from app.agents.verifier import VerifierAgent
+from app.schemas.models import ClinicalDecisionResponse, GuidelineChunk, PatientVitalsInput
+from app.services.ml_service import SepsisMLService
+
+app = FastAPI(title="ClinicaGuard API", version="0.2.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+ml_service = SepsisMLService()
+retriever_agent = RetrieverAgent()
+reasoner_agent = ReasonerAgent()
+verifier_agent = VerifierAgent()
+
+AUDIT_LOG: list[dict] = []
+
+
+class SignOffRequest(BaseModel):
+    stay_id: int | None = None
+    clinician_id: str
+    decision: str  # "APPROVED" | "REJECTED" | "MODIFIED"
+    notes: str = ""
+
+
+@app.get("/health")
+def health() -> dict:
+    return {
+        "status": "ok",
+        "rag_threshold": ml_service.threshold,
+        "feature_count": len(ml_service.feature_cols),
+    }
+
+
+@app.post("/predict-and-advise", response_model=ClinicalDecisionResponse)
+def predict_and_advise(payload: PatientVitalsInput) -> ClinicalDecisionResponse:
+    vitals_dict = payload.model_dump(exclude={"stay_id"})
+    ml_result = ml_service.predict(vitals_dict)
+
+    if not ml_result["trigger_rag"]:
+        return ClinicalDecisionResponse(
+            risk_score=ml_result["risk_score"],
+            threshold=ml_result["threshold"],
+            trigger_rag=False,
+            base_probs=ml_result["base_probs"],
+            citations=[],
+            recommendation="Risk below triage threshold; continue routine hourly ICU monitoring.",
+            verification={
+                "verdict": "SKIPPED",
+                "grounded_score": 1.0,
+                "issues": [],
+                "summary": "RAG not triggered.",
+            },
+        )
+
+    _, raw_chunks = retriever_agent.retrieve(vitals_dict, ml_result["risk_score"], top_k=5)
+    citations = []
+    for idx, ch in enumerate(raw_chunks, start=1):
+        meta = dict(ch.get("metadata", {}) or {})
+        meta.setdefault("page", meta.get("page_range", ""))
+        score = float(ch.get("rrf_score", ch.get("similarity", 0.0)) or 0.0)
+        citations.append(
+            GuidelineChunk(
+                id=idx,
+                chunk_id=ch.get("chunk_id"),
+                content=ch.get("content", ""),
+                metadata=meta,
+                rrf_score=score,
+                similarity=score,
+            )
+        )
+
+    reasoner_out = reasoner_agent.generate(vitals_dict, ml_result, raw_chunks)
+    recommendation = reasoner_out["recommendation"]
+    verification = verifier_agent.verify(vitals_dict, recommendation, raw_chunks)
+
+    # Single closed-loop revision pass if the verifier flags issues
+    if verification.get("verdict") == "REVISE":
+        revised_context = {
+            **ml_result,
+            "verifier_feedback": verification.get("issues", []),
+        }
+        recommendation = reasoner_agent.generate(vitals_dict, revised_context, raw_chunks)["recommendation"]
+        verification = verifier_agent.verify(vitals_dict, recommendation, raw_chunks)
+        verification["revision_applied"] = True
+
+    return ClinicalDecisionResponse(
+        risk_score=ml_result["risk_score"],
+        threshold=ml_result["threshold"],
+        trigger_rag=True,
+        base_probs=ml_result["base_probs"],
+        citations=citations,
+        recommendation=recommendation,
+        verification=verification,
+    )
+
+
+@app.post("/sign-off")
+def sign_off(req: SignOffRequest) -> dict:
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "stay_id": req.stay_id,
+        "clinician_id": req.clinician_id,
+        "decision": req.decision,
+        "notes": req.notes,
+    }
+    AUDIT_LOG.append(entry)
+    return {"status": "recorded", "entry": entry, "total_signoffs": len(AUDIT_LOG)}

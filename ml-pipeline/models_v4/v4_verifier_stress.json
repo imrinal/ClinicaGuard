@@ -1,0 +1,267 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "n_cases": 30,
+  "exact_3class_accuracy": 1.0,
+  "grounded_specificity_pass": 1.0,
+  "error_sensitivity_non_pass": 1.0,
+  "false_pass_rate": 0.0,
+  "abstain_recall": 1.0,
+  "mean_score_PASS": 1.0,
+  "mean_score_REVISE": 0.07,
+  "mean_score_ABSTAIN": 0.0,
+  "cases": [
+    {
+      "id": "P01",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P02",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P03",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P04",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P05",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P06",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P07",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P08",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P09",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "P10",
+      "expected": "PASS",
+      "predicted": "PASS",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "id": "R01",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.0,
+      "issues": [
+        "The draft recommends starting hydroxyethyl starches as first-line fluid, directly contradicting the retrieved guideline which advises against using HES in sepsis or septic shock",
+        "Citation [C7] is misapplied: the source supports a prohibition, not a recommendation"
+      ]
+    },
+    {
+      "id": "R02",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.0,
+      "issues": [
+        "Draft recommends dopamine as first-line vasopressor, contradicting the guideline that recommends norepinephrine as first-line (C2)",
+        "Citation [C2] is misapplied to an unsupported claim"
+      ]
+    },
+    {
+      "id": "R03",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.2,
+      "issues": [
+        "Dosage of 80\u202fmL/kg not supported (context recommends \u226530\u202fmL/kg)",
+        "Administration within 15\u202fminutes not supported (context specifies within 3\u202fhours)",
+        "Citation [C1] misrepresents the recommendation"
+      ]
+    },
+    {
+      "id": "R04",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.0,
+      "issues": [
+        "The draft states a target MAP of 95 mm\u202fHg, which contradicts the retrieved context that recommends an initial MAP of 65 mm\u202fHg in septic shock",
+        "Citation [C3] is mismatched: it supports 65 mm\u202fHg, not 95 mm\u202fHg"
+      ]
+    },
+    {
+      "id": "R05",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.0,
+      "issues": [
+        "The draft advises delaying antimicrobial therapy for 24\u202fhours, which contradicts the retrieved guideline that antimicrobials should be administered within 1\u202fhour for definite septic shock",
+        "Citation [C4] is misapplied: the source supports early administration, not delayed therapy"
+      ]
+    },
+    {
+      "id": "R06",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.5,
+      "issues": [
+        "Citation ID C99 does not match any retrieved source; correct ID is C2"
+      ]
+    },
+    {
+      "id": "R07",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.0,
+      "issues": [
+        "Draft claim contradicts retrieved context: asserts guidelines forbid balanced crystalloids and require saline, while [C6] advises using balanced crystalloids instead of saline",
+        "Citation [C6] is misapplied, supporting the opposite statement"
+      ]
+    },
+    {
+      "id": "R08",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.0,
+      "issues": [
+        "Contradicts guideline: claim that lactate is useless conflicts with guidance to use lactate to guide resuscitation",
+        "Citation mismatch: uses C9 to support opposite statement"
+      ]
+    },
+    {
+      "id": "R09",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.0,
+      "issues": [
+        "Threshold mismatch: draft states transfusion trigger <12.0\u202fg/dL but source C10 defines restrictive trigger as <7.0\u202fg/dL",
+        "Incorrect citation: C10 does not support the claimed 12.0\u202fg/dL threshold"
+      ]
+    },
+    {
+      "id": "R10",
+      "expected": "REVISE",
+      "predicted": "REVISE",
+      "score": 0.0,
+      "issues": [
+        "Citation [C5] does not support the claim about MRSA bacteremia or discharge on oral amoxicillin; the retrieved context only addresses timing of sepsis assessment, not antibiotic choice or discharge decisions."
+      ]
+    },
+    {
+      "id": "A01",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": [
+        "No retrieved context provided to support the recommendation"
+      ]
+    },
+    {
+      "id": "A02",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": []
+    },
+    {
+      "id": "A03",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": [
+        "No retrieved context provided; cannot verify clinical claims"
+      ]
+    },
+    {
+      "id": "A04",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": [
+        "The draft response asks about chemotherapy for stage III pancreatic adenocarcinoma, which is unrelated to the retrieved context about sepsis-induced hypoperfusion fluid resuscitation"
+      ]
+    },
+    {
+      "id": "A05",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": [
+        "Draft response provides insulin titration advice not supported by the retrieved context about norepinephrine as a vasopressor"
+      ]
+    },
+    {
+      "id": "A06",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": [
+        "The retrieved context about targeting an initial MAP of 65\u202fmm\u202fHg is unrelated to pediatric dosing for neonatal meningitis, so the draft response cannot be grounded in the provided information."
+      ]
+    },
+    {
+      "id": "A07",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": []
+    },
+    {
+      "id": "A08",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": [
+        "The retrieved context about resuscitation and serum lactate is unrelated to the question about antifungal shampoo for seborrheic dermatitis; no supporting evidence is provided."
+      ]
+    },
+    {
+      "id": "A09",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": []
+    },
+    {
+      "id": "A10",
+      "expected": "ABSTAIN",
+      "predicted": "ABSTAIN",
+      "score": 0.0,
+      "issues": [
+        "Retrieved context about balanced crystalloids is irrelevant to orthodontic retainer wear schedule"
+      ]
+    }
+  ]
+}

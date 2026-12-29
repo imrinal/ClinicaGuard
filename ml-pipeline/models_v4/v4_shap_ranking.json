@@ -1,0 +1,18 @@
+{
+  "platelets": 0.08791,
+  "creatinine": 0.06269,
+  "wbc": 0.06075,
+  "lactate": 0.05263,
+  "hr": 0.04614,
+  "spo2": 0.03607,
+  "rr": 0.0243,
+  "map": 0.00916,
+  "sbp": 0.00772,
+  "temp": 0.00496,
+  "map_diff_3h": 0.00127,
+  "hr_diff_3h": 0.0012,
+  "map_missing": 0.0011,
+  "lactate_missing": 0.0004,
+  "lactate_diff_3h": 0.0,
+  "hr_missing": 0.0
+}

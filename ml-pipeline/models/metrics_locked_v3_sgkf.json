@@ -1,0 +1,24 @@
+﻿{
+  "dataset": "MIMIC-IV",
+  "train_rows": 9288,
+  "test_rows_unseen_patients": 2803,
+  "n_features": 16,
+  "active_artifacts": {
+    "meta_model": "meta_logreg_v3_sgkf.joblib",
+    "rag_threshold": 0.27,
+    "meta_coef_xgb_lgbm_rf": [0.13128567, 0.16436778, 1.35758],
+    "meta_intercept": -1.19191336
+  },
+  "baseline_and_v2_test_at_0_53": {
+    "xgb": {"auroc": 0.681, "pr_auc": 0.402, "brier": 0.158, "recall": 0.413, "precision": 0.393, "f1": 0.403},
+    "lgbm": {"auroc": 0.644, "pr_auc": 0.378, "brier": 0.165, "recall": 0.441, "precision": 0.370, "f1": 0.402},
+    "rf": {"auroc": 0.788, "pr_auc": 0.463, "brier": 0.144, "recall": 0.387, "precision": 0.456, "f1": 0.419},
+    "stack_v2": {"auroc": 0.696, "pr_auc": 0.402, "brier": 0.166, "recall": 0.434, "precision": 0.371, "f1": 0.400}
+  },
+  "sgkf_meta_v3": {
+    "auroc": 0.767,
+    "pr_auc": 0.456,
+    "oof_recall_at_0_27": 0.951,
+    "test_recall_at_0_27": 1.000
+  }
+}

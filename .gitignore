@@ -6,3 +6,6 @@ __pycache__/
 *.pkl
 *.joblib
 dist/
+
+.ipynb_checkpoints/
+ml-pipeline/notebooks/make_nb.py
