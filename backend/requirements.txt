@@ -1,11 +1,11 @@
-﻿--extra-index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
 fastapi
 uvicorn[standard]
 python-dotenv
 pydantic
 pandas
 numpy
-scikit-learn
+scikit-learn==1.9.1
 xgboost
 lightgbm
 joblib
