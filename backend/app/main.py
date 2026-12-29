@@ -1,4 +1,6 @@
 ﻿from datetime import datetime, timezone
+from typing import Literal
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -30,7 +32,7 @@ AUDIT_LOG: list[dict] = []
 class SignOffRequest(BaseModel):
     stay_id: int | None = None
     clinician_id: str
-    decision: str  # "APPROVED" | "REJECTED" | "MODIFIED"
+    decision: Literal["APPROVED", "MODIFIED", "REJECTED"]
     notes: str = ""
 
 
@@ -41,6 +43,11 @@ def health() -> dict:
         "rag_threshold": ml_service.threshold,
         "feature_count": len(ml_service.feature_cols),
     }
+
+
+@app.get("/audit-log")
+def get_audit_log() -> dict:
+    return {"total_signoffs": len(AUDIT_LOG), "entries": AUDIT_LOG}
 
 
 @app.post("/predict-and-advise", response_model=ClinicalDecisionResponse)
@@ -66,14 +73,18 @@ def predict_and_advise(payload: PatientVitalsInput) -> ClinicalDecisionResponse:
 
     _, raw_chunks = retriever_agent.retrieve(vitals_dict, ml_result["risk_score"], top_k=5)
     citations = []
+    valid_chunk_ids = []
     for idx, ch in enumerate(raw_chunks, start=1):
+        cid = ch.get("chunk_id")
+        if cid:
+            valid_chunk_ids.append(cid)
         meta = dict(ch.get("metadata", {}) or {})
         meta.setdefault("page", meta.get("page_range", ""))
         score = float(ch.get("rrf_score", ch.get("similarity", 0.0)) or 0.0)
         citations.append(
             GuidelineChunk(
                 id=idx,
-                chunk_id=ch.get("chunk_id"),
+                chunk_id=cid,
                 content=ch.get("content", ""),
                 metadata=meta,
                 rrf_score=score,
@@ -85,15 +96,22 @@ def predict_and_advise(payload: PatientVitalsInput) -> ClinicalDecisionResponse:
     recommendation = reasoner_out["recommendation"]
     verification = verifier_agent.verify(vitals_dict, recommendation, raw_chunks)
 
-    # Single closed-loop revision pass if the verifier flags issues
+    # Single closed-loop revision pass passing exact verifier flags + valid chunk IDs
     if verification.get("verdict") == "REVISE":
         revised_context = {
             **ml_result,
             "verifier_feedback": verification.get("issues", []),
+            "valid_chunk_ids": valid_chunk_ids,
         }
-        recommendation = reasoner_agent.generate(vitals_dict, revised_context, raw_chunks)["recommendation"]
+        recommendation = reasoner_agent.generate(
+            vitals_dict, revised_context, raw_chunks
+        )["recommendation"]
         verification = verifier_agent.verify(vitals_dict, recommendation, raw_chunks)
         verification["revision_applied"] = True
+
+        # Enforce strict abstention if the retry still fails verification
+        if verification.get("verdict") != "PASS":
+            verification["verdict"] = "UNVERIFIED_ABSTAIN"
 
     return ClinicalDecisionResponse(
         risk_score=ml_result["risk_score"],

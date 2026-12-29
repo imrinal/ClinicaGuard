@@ -1,1 +1,79 @@
 @import "tailwindcss";
+
+:root {
+  --bg-canvas: #0d0d0e;
+  --bg-card: #242424;
+  --bg-card-soft: #1a1a1c;
+  --accent-orange: #ff6000;
+  --accent-purple: #6c5bd4;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+html,
+body {
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 12% 0%, rgba(108, 91, 212, 0.14), transparent 38%),
+    radial-gradient(circle at 92% 100%, rgba(255, 96, 0, 0.12), transparent 38%),
+    var(--bg-canvas);
+  color: #f5f5f7;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: "Clash Display", "Manrope", sans-serif;
+}
+
+.bento-card {
+  background: #242424;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 26px;
+}
+
+.bento-soft {
+  background: #1a1a1c;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+}
+
+@keyframes ecg-scroll {
+  0% {
+    stroke-dashoffset: 360;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ecg-line {
+  stroke-dasharray: 360;
+  animation: ecg-scroll 2.8s linear infinite;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.pulse-dot {
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
